@@ -1,0 +1,15 @@
+# Terraform state & credentials
+*.tfstate
+*.tfstate.*
+*.pem
+*.key
+*.crt
+client-config.ovpn
+windows-console.*
+
+# Provider cache
+.terraform/
+
+# Python / Ansible
+__pycache__/
+*.pyc

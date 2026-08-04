@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'linux_node'
+    static_configs:
+      - targets: ['10.0.1.160:9100']
+        labels:
+          environment: 'production'
+          os: 'ubuntu-24.04'
+          node_type: 'bastion-vpn-gateway'
+
+  - job_name: 'windows_node'
+    static_configs:
+      - targets: ['10.0.2.35:9182']
+        labels:
+          environment: 'production'
+          os: 'windows-server-2022'
+          node_type: 'private-application-server'

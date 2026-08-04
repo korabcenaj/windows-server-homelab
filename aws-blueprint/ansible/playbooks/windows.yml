@@ -1,0 +1,29 @@
+---
+- name: Configure Private Windows Server & Windows Exporter
+  hosts: windows
+  tasks:
+    - name: Enable ICMP Echo Response in Windows Firewall (Enable Ping)
+      win_shell: |
+        netsh advfirewall firewall add rule name="Allow ICMPv4-In" protocol=icmpv4:8,any dir=in action=allow
+      ignore_errors: yes
+
+    - name: Ensure Windows Exporter installation directory exists
+      win_file:
+        path: C:\Program Files\windows_exporter
+        state: directory
+
+    - name: Copy Windows Exporter MSI from Bastion
+      win_copy:
+        src: /tmp/windows_exporter.msi
+        dest: C:\Program Files\windows_exporter\windows_exporter.msi
+
+    - name: Install Windows Exporter service
+      win_package:
+        path: C:\Program Files\windows_exporter\windows_exporter.msi
+        state: present
+        arguments: 'LISTEN_PORT=9182 ENABLED_COLLECTORS=os,cpu,logical_disk,net,system,service'
+
+    - name: Open Windows Firewall port 9182 for Windows Exporter
+      win_shell: |
+        netsh advfirewall firewall add rule name="Windows Exporter" dir=in action=allow protocol=TCP localport=9182
+      ignore_errors: yes
